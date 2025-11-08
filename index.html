@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Positions - Equity</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Use Google Fonts for 'Inter' (or similar) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      background: #10141a;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+    .safe-area {
+      padding: 18px 12px 0 12px;
+      max-width: 420px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+    .indices-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .index-box {
+      background: #181c25;
+      border-radius: 12px;
+      padding: 14px 22px 10px 18px;
+      min-width: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      box-shadow: 0 2px 8px rgba(16,20,26,0.22);
+      font-size: 15px;
+    }
+    .index-label {
+      color: #b2bacb;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .index-value {
+      font-weight: 700;
+      font-size: 17px;
+      margin-top: 3px;
+      color: #fff;
+    }
+    .index-variation {
+      font-size: 14px;
+      font-weight: 600;
+      color: #FE5B5B;
+      margin-left: 4px;
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      margin-bottom: 14px;
+      margin-left: 2px;
+    }
+    .equity-card {
+      background: #181c25;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(16,20,26,0.13);
+      padding: 22px 18px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 24px;
+    }
+    .equity-label {
+      color: #b2bacb;
+      font-size: 13px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+    .equity-value {
+      font-size: 30px;
+      color: #45e999;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      user-select: none;
+    }
+    .edit-input {
+      font-size: 30px;
+      color: #45e999;
+      font-weight: 700;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid #45e999;
+      outline: none;
+      width: 100px;
+      max-width: 120px;
+    }
+    @media (max-width: 480px) {
+      .safe-area {
+        padding: 9vw 3vw 0 3vw;
+      }
+      .indices-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .index-box {
+        min-width: unset;
+        width: 100%;
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="safe-area">
+    <div class="indices-row">
+      <div class="index-box">
+        <div class="index-label">NIFTY 50</div>
+        <div class="index-value">25,667.10 <span class="index-variation">-96.25 (0.37%)</span></div>
+      </div>
+      <div class="index-box">
+        <div class="index-label">SENSEX</div>
+        <div class="index-value">83,712.07 <span class="index-variation">-266.42 (0.32%)</span></div>
+      </div>
+    </div>
+    <div class="section-title">Equity (1)</div>
+    <div class="equity-card">
+      <div class="equity-label">Total returns</div>
+      <div class="equity-value" id="editableValue">
+        +₹<span id="editableNum">49087.98</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    let clickCount = 0;
+    const editableValue = document.getElementById('editableValue');
+    const editableNum = document.getElementById('editableNum');
+
+    editableValue.addEventListener('click', function () {
+      clickCount++;
+      if (clickCount === 6) {
+        makeEditable();
+        clickCount = 0;
+      }
+    });
+
+    function makeEditable() {
+      const current = editableNum.textContent;
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "edit-input";
+      input.value = current;
+      input.id = "editInput";
+      input.addEventListener("blur", saveEdit);
+      input.addEventListener("keydown", function(e) {
+        if (e.key === "Enter") saveEdit();
+      });
+      editableNum.replaceWith(input);
+      input.focus();
+      function saveEdit() {
+        const span = document.createElement("span");
+        span.id = "editableNum";
+        span.textContent = input.value;
+        input.replaceWith(span);
+      }
+    }
+  </script>
+</body>
+</html>
